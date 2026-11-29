@@ -1,22 +1,27 @@
-import re
+from services.ai_provider import ask_ai
+
 
 def analyze_match(cv_text, job_text):
 
-    job_words = set(
-        re.findall(r"\w+", job_text.lower())
-    )
+    prompt = f"""
+Analyze this CV against the job.
 
-    cv_words = set(
-        re.findall(r"\w+", cv_text.lower())
-    )
+Provide:
 
-    matched = list(cv_words.intersection(job_words))
+1. Match Score (0-100)
+2. Missing Keywords
+3. Strong Keywords
+4. Recommendations
 
-    score = int(
-        (len(matched) / len(job_words)) * 100
-    )
+CV:
+
+{cv_text}
+
+JOB:
+
+{job_text}
+"""
 
     return {
-        "score": score,
-        "matched_keywords": matched[:20]
+        "analysis": ask_ai(prompt)
     }

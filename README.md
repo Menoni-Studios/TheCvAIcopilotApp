@@ -2,9 +2,7 @@
 
 AI-powered CV optimization and job matching app built with Python, FastAPI, PostgreSQL, and AI.
 
-<div align="center">
-  <img src="images/AIjob.jpg" alt="description" width="100%">
-</div>
+<div align="center"><img src="images/AIjob.jpg" alt="description" width="100%"></div>
 
 ## ☑️Overview
 
@@ -142,6 +140,29 @@ CareerCopilot AI follows three principles:
 3.  Always optimize truthfully.
 
 The platform helps users present their experience effectively without creating misleading information.
+
+## ☑️Structure
+
+```html
+TheCvAIcopilotApp/
+app/
+├── main.py
+├── config.py
+├── services/
+│   ├── ai_provider.py
+│   ├── ai_optimizer.py
+│   ├── cv_parser.py
+│   └── job_analyzer.py
+├── static/
+│   ├── style.css
+│   └── script.js
+├── templates/
+│   └── index.html
+├── uploads/
+.env
+.gitignore
+requirements.txt
+```
 
 ## ☑️Author
 
