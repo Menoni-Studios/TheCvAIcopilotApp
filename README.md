@@ -1,6 +1,6 @@
 <h1 align="center">🤖The CV AI Copilot App📝</h1><br>
 
-AI-powered CV optimization and job matching app built with Python, FastAPI, PostgreSQL, and AI.
+AI-powered CV optimization and job matching app built with Python, FastAPI, PostgreSQL, and gemini.
 
 <div align="center"><img src="images/AIjob.jpg" alt="description" width="100%"></div>
 
@@ -70,7 +70,7 @@ The goal is to reduce the time spent tailoring CVs and improve interview convers
 
 ### AI
 
-*   OpenAI API
+*   GEMINI
 
 ### Authentication
 
@@ -85,7 +85,7 @@ The goal is to reduce the time spent tailoring CVs and improve interview convers
 
 ## ☑️Project Structure
 
-careercopilot-ai/
+TheCvAIcopilotApp/
 
 backend/ app/ api/ auth/ database/ models/ services/ main.py
 
@@ -133,7 +133,7 @@ README.md
 
 ## ☑️Core Principles
 
-CareerCopilot AI follows three principles:
+TheCvAIcopilotApp follows three principles:
 
 1.  Never invent qualifications.
 2.  Never fabricate experience.
