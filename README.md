@@ -1,4 +1,4 @@
-# 🤖The CV AI Copilot App📝
+<h1 align="center">🤖The CV AI Copilot App📝</h1><br>
 
 AI-powered CV optimization and job matching app built with Python, FastAPI, PostgreSQL, and AI.
 
