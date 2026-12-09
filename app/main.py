@@ -1,0 +1,103 @@
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from fastapi.requests import Request
+from fastapi.responses import HTMLResponse, FileResponse
+import io
+import tempfile
+import os
+
+from services.ai_optimizer import optimize_cv
+from services.cv_parser import extract_text
+from services.job_analyzer import analyze_match
+
+app = FastAPI(title="CV AI Copilot")
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+templates = Jinja2Templates(directory="templates")
+
+
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse(request, "index.html")
+
+
+@app.post("/optimize")
+async def optimize(
+    job_description: str = Form(...),
+    cv_file: UploadFile = File(...),
+):
+    try:
+        cv_text = await extract_text(cv_file)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=400, detail=f"Could not read that CV file: {exc}"
+        )
+
+    if not cv_text or not cv_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Could not read any text from that CV file.",
+        )
+
+    try:
+        optimized_cv = optimize_cv(cv_text, job_description)
+    except RuntimeError as exc:
+        # Missing GEMINI_API_KEY, and other setup errors
+        raise HTTPException(status_code=503, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502, detail=f"AI service failed: {exc}"
+        )
+
+    return {"optimized_cv": optimized_cv}
+
+
+# The form in index.html used to post here, keep it as an alias
+# so old pages / bookmarks still work.
+@app.post("/analyze")
+async def analyze(
+    job_description: str = Form(...),
+    cv_file: UploadFile = File(...),
+):
+    return await optimize(job_description=job_description, cv_file=cv_file)
+
+
+@app.post("/download-pdf")
+async def download_pdf(optimized_cv: str = Form("")):
+    """Change 12 + 15: turn the optimised CV text into a real PDF file.
+
+    Change 15: the PDF now contains only the CV, never the match
+    analysis, and it is formatted like the CV_format example —
+    centred name, italic title, centred contact, section headings
+    in capitals with a rule underneath, bold job titles with dates
+    on the right, and bullet points. See services/cv_pdf.py.
+    """
+    if not optimized_cv or not optimized_cv.strip():
+        raise HTTPException(status_code=400, detail="No CV text to download.")
+
+    try:
+        from services.cv_pdf import build_cv_pdf
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"PDF library is not installed: {exc}",
+        )
+
+    tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".pdf")
+    tmp.close()
+    try:
+        build_cv_pdf(optimized_cv, tmp.name)
+        return FileResponse(
+            tmp.name,
+            media_type="application/pdf",
+            filename="optimized-cv.pdf",
+        )
+    except Exception as exc:
+        try:
+            os.unlink(tmp.name)
+        except OSError:
+            pass
+        raise HTTPException(status_code=500, detail=f"Could not make the PDF: {exc}")
