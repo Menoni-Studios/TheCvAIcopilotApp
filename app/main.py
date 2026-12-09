@@ -20,7 +20,12 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse(request, "index.html")
-
+@app.get("/favicon.ico")
+async def favicon():
+    return FileResponse(
+        "static/favicon.svg",
+        media_type="image/svg+xml",
+    )
 
 @app.post("/optimize")
 async def optimize(

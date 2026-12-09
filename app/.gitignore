@@ -1,0 +1,12 @@
+.env
+
+venv/
+
+__pycache__/
+
+uploads/
+
+*.db
+
+# Local study notes — do not commit to GitHub
+README2.md
