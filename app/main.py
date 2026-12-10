@@ -120,3 +120,41 @@ async def download_pdf(optimized_cv: str = Form("")):
         except OSError:
             pass
         raise HTTPException(status_code=500, detail=f"Could not make the PDF: {exc}")
+
+
+@app.post("/download-docx")
+async def download_docx(optimized_cv: str = Form("")):
+    """Change 29: turn the optimised CV text into a .docx file.
+
+    Same CV text, same split as the PDF — the DOCX builder in
+    services/cv_docx.py reuses extract_cv_only() and
+    _parse_sections() from cv_pdf.py, so the DOCX contains only
+    the CV, never the match analysis, and starts in the same
+    place as the PDF. See services/cv_docx.py.
+    """
+    if not optimized_cv or not optimized_cv.strip():
+        raise HTTPException(status_code=400, detail="No CV text to download.")
+
+    try:
+        from services.cv_docx import build_cv_docx
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"DOCX library is not installed: {exc}",
+        )
+
+    tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".docx")
+    tmp.close()
+    try:
+        build_cv_docx(optimized_cv, tmp.name)
+        return FileResponse(
+            tmp.name,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            filename="optimized-cv.docx",
+        )
+    except Exception as exc:
+        try:
+            os.unlink(tmp.name)
+        except OSError:
+            pass
+        raise HTTPException(status_code=500, detail=f"Could not make the DOCX: {exc}")

@@ -166,6 +166,8 @@ Identify:
 3. Missing Competencies
 4. Transferable Skills
 5. ATS Match Score (0-100)
+6. Sub-scores (0-100) for Skills match, Experience match,
+   Education match, and Format and readability
 
 =================================================
 OUTPUT FORMAT
@@ -175,6 +177,17 @@ Return the response in this structure, exactly:
 
 ATS MATCH SCORE:
 [score]
+
+SUB-SCORES:
+Skills [0-100]/100, Experience [0-100]/100, Education [0-100]/100, Format [0-100]/100
+
+Write the SUB-SCORES line exactly like that: one line,
+the four names in that order, each followed by its number
+out of 100. Judge each sub-score only on what is actually
+in the CV — a missing skill or a missing degree is a low
+sub-score, never a guessed high one. The app reads this
+line to draw the score bars; if the line is missing or
+in another shape, no bars are shown.
 
 STRONGLY MATCHING SKILLS:
 - item

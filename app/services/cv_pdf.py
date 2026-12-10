@@ -200,6 +200,37 @@ def _is_contact_line(line):
     )
 
 
+def parse_cv_header(header_lines):
+    """Split header lines into (name, title, contact).
+
+    Change 29: factored out of build_cv_pdf so the DOCX
+    builder can use the same header logic — name is the
+    first line, the title is the first short line that is
+    not a contact line, everything else joins into the
+    contact line. Same rules in both exports, so a CV
+    never gets a different name or title in the DOCX
+    than in the PDF.
+    """
+    name = ""
+    title = ""
+    contact_parts = []
+    if header_lines:
+        name = header_lines[0].replace("**", "").strip()
+        for line in header_lines[1:]:
+            clean = line.replace("**", "").strip()
+            if not clean:
+                continue
+            # Strip a trailing "|" — contact lines in AI output often
+            # end with one, and we add our own separator when joining.
+            clean = re.sub(r"\s*\|\s*$", "", clean).strip()
+            if not title and not _is_contact_line(clean) and len(clean) < 80:
+                title = clean
+            else:
+                contact_parts.append(clean)
+    contact = "  |  ".join(contact_parts)
+    return name, title, contact
+
+
 def _parse_sections(cv_text):
     """Split the CV text into (header_lines, [(heading, [lines])])."""
     lines = [_clean_line(l) for l in cv_text.splitlines()]
@@ -250,23 +281,8 @@ def build_cv_pdf(cv_text, output_path):
     header_lines, sections = _parse_sections(cv_only)
 
     # --- Header: name, title, contact -------------------------------
-    name = ""
-    title = ""
-    contact_parts = []
-    if header_lines:
-        name = header_lines[0].replace("**", "").strip()
-        for line in header_lines[1:]:
-            clean = line.replace("**", "").strip()
-            if not clean:
-                continue
-            # Strip a trailing "|" — contact lines in AI output often
-            # end with one, and we add our own separator when joining.
-            clean = re.sub(r"\s*\|\s*$", "", clean).strip()
-            if not title and not _is_contact_line(clean) and len(clean) < 80:
-                title = clean
-            else:
-                contact_parts.append(clean)
-    contact = "  |  ".join(contact_parts)
+    # Change 29: shared helper — the DOCX builder uses the same one.
+    name, title, contact = parse_cv_header(header_lines)
 
     name_style = ParagraphStyle(
         "CvName", fontName="Times-Bold", fontSize=26, leading=30,

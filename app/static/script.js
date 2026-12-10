@@ -71,11 +71,13 @@ const fileNameEl = document.getElementById("file-name");
 const statusEl = document.getElementById("status");
 const analysisSection = document.getElementById("analysis");
 const analysisText = document.getElementById("analysis-text");
+const subscoresEl = document.getElementById("subscores");
 const resultSection = document.getElementById("result");
 const resultText = document.getElementById("result-text");
 const copyButton = document.getElementById("copy-button");
 const downloadButton = document.getElementById("download-button");
 const downloadPdfButton = document.getElementById("download-pdf-button");
+const downloadDocxButton = document.getElementById("download-docx-button");
 const resetButton = document.getElementById("reset-button");
 const submitButton = document.getElementById("submit-button");
 const loadingEl = document.getElementById("loading-animation");
@@ -160,6 +162,134 @@ function hideLoading() {
     }
   }
   if (loadingEl) loadingEl.hidden = true;
+}
+
+// Change 31 — Sub-scores, Jobscan-style (competitor
+// research, Tier 1 idea 1): the AI is asked to write one
+// line "SUB-SCORES: Skills 82/100, Experience 90/100,
+// Education 75/100, Format 88/100" in the analysis.
+// parseSubScores() reads that line back out of the
+// analysis text, tolerantly: any order, any of the four
+// present, values on the next line or one per line, bold
+// markers, extra spaces. It returns the scores it found
+// in a fixed order (Skills, Experience, Education,
+// Format), each clamped to 0-100, or [] when the line is
+// missing — in that case nothing extra is shown and the
+// page looks exactly as before.
+const SUBSCORE_ORDER = ["skills", "experience", "education", "format"];
+const SUBSCORE_NAMES = {
+  skills: ["skills"],
+  experience: ["experience"],
+  education: ["education"],
+  format: ["format", "formatting", "readability"],
+};
+const SUBSCORE_TARGET = 75;
+
+function parseSubScores(analysis) {
+  if (!analysis) return [];
+  const lines = analysis.split("\n");
+  let start = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (/SUB[-\s]?SCORES/i.test(lines[i].replace(/\*/g, ""))) {
+      start = i;
+      break;
+    }
+  }
+  if (start < 0) return [];
+  // The values are usually on the same line as the header,
+  // sometimes on the line below it, sometimes one per line.
+  // Read the header line and the lines after it until a
+  // line that is neither blank nor a score line — at most
+  // six lines, so a stray "82/100" later in the analysis
+  // can never be picked up by mistake.
+  const parts = [];
+  let seenScore = false;
+  for (let i = start; i < Math.min(lines.length, start + 6); i++) {
+    const line = lines[i];
+    const hasScore = /\d{1,3}\s*\/\s*100/.test(line);
+    if (hasScore) {
+      parts.push(line);
+      seenScore = true;
+      continue;
+    }
+    if (i === start) continue; // the header line itself has no scores on it
+    if (!seenScore && line.trim() === "") continue;
+    break;
+  }
+  const found = {};
+  const re = /([A-Za-z]+)(?:\s+match)?\s+(\d{1,3})\s*\/\s*100/g;
+  let m;
+  while ((m = re.exec(parts.join(" "))) !== null) {
+    const name = m[1].toLowerCase();
+    const value = Math.max(0, Math.min(100, parseInt(m[2], 10)));
+    for (const key of SUBSCORE_ORDER) {
+      if (SUBSCORE_NAMES[key].includes(name) && found[key] === undefined) {
+        found[key] = value;
+      }
+    }
+  }
+  return SUBSCORE_ORDER
+    .filter((key) => found[key] !== undefined)
+    .map((key) => ({ key, value: found[key] }));
+}
+
+// Change 31 — draw the sub-score bars above the analysis
+// text. Built with createElement, never innerHTML: the
+// labels come from i18n.js and the numbers are parsed
+// integers, so nothing from the AI's text can reach the
+// page as markup. A thin line at 75% marks the target on
+// every bar; bars below the target are grey instead of
+// black. If parseSubScores finds nothing, the block stays
+// hidden and the page looks as before.
+function renderSubScores(analysis) {
+  if (!subscoresEl) return;
+  const scores = parseSubScores(analysis);
+  subscoresEl.textContent = "";
+  if (scores.length === 0) {
+    subscoresEl.hidden = true;
+    return;
+  }
+  const title = document.createElement("h3");
+  title.textContent = tr("subscores.title");
+  subscoresEl.appendChild(title);
+  const below = scores.filter((s) => s.value < SUBSCORE_TARGET);
+  scores.forEach((s) => {
+    const row = document.createElement("div");
+    row.className = "subscore-row";
+    const label = document.createElement("span");
+    label.className = "subscore-label";
+    label.textContent = tr("subscores." + s.key);
+    const bar = document.createElement("div");
+    bar.className = "subscore-bar";
+    const fill = document.createElement("div");
+    fill.className =
+      "subscore-fill" + (s.value < SUBSCORE_TARGET ? " below" : "");
+    fill.style.width = s.value + "%";
+    const target = document.createElement("div");
+    target.className = "subscore-target";
+    bar.appendChild(fill);
+    bar.appendChild(target);
+    const value = document.createElement("span");
+    value.className = "subscore-value";
+    value.textContent = s.value + "/100";
+    row.appendChild(label);
+    row.appendChild(bar);
+    row.appendChild(value);
+    subscoresEl.appendChild(row);
+  });
+  const note = document.createElement("p");
+  note.className = "subscores-note";
+  if (below.length === 0) {
+    note.textContent = tr("subscores.all");
+  } else {
+    note.textContent =
+      tr("subscores.below") +
+      " " +
+      below.map((s) => tr("subscores." + s.key)).join(", ") +
+      ".";
+  }
+  subscoresEl.appendChild(note);
+  subscoresEl.hidden = false;
 }
 
 // Holds the last answer, split into two parts.
@@ -280,6 +410,7 @@ form.addEventListener("submit", async (event) => {
   analysisSection.hidden = true;
   resultSection.hidden = true;
   analysisText.textContent = "";
+  if (subscoresEl) subscoresEl.hidden = true;
   resultText.textContent = "";
   lastResult = "";
   lastAnalysis = "";
@@ -308,6 +439,7 @@ form.addEventListener("submit", async (event) => {
     lastCvOriginal = lastCv || lastResult;
 
     if (lastAnalysis) {
+      renderSubScores(lastAnalysis);
       analysisText.textContent = lastAnalysis;
       analysisSection.hidden = false;
     }
@@ -381,5 +513,35 @@ downloadPdfButton.addEventListener("click", async () => {
     statusEl.textContent = tr("status.pdf.done");
   } catch (error) {
     statusEl.textContent = tr("status.pdf.error") + " " + error.message;
+  }
+});
+
+// Change 29 — same as the PDF download, but asks the server
+// for a .docx instead. It sends lastCv, so it uses the edited
+// CV (Change 26), not the original AI text.
+downloadDocxButton.addEventListener("click", async () => {
+  statusEl.textContent = tr("status.docx.making");
+  try {
+    const formData = new FormData();
+    formData.append("optimized_cv", lastCv || lastResult);
+    const response = await fetch("/download-docx", {
+      method: "POST",
+      body: formData,
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      statusEl.textContent = tr("status.error") + " " + (data.detail || response.status);
+      return;
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "optimized-cv.docx";
+    link.click();
+    URL.revokeObjectURL(url);
+    statusEl.textContent = tr("status.docx.done");
+  } catch (error) {
+    statusEl.textContent = tr("status.docx.error") + " " + error.message;
   }
 });

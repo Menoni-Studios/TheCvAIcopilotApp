@@ -99,17 +99,19 @@
     <section id="analysis" hidden>
         <h2 data-i18n="analysis.title">Match analysis</h2>
         <p class="hint" data-i18n="analysis.hint">Score, matching skills, missing keywords, and recommendations.</p>
+        <div id="subscores" hidden></div>
         <pre id="analysis-text"></pre>
     </section>
 
     <section id="result" hidden>
         <h2 data-i18n="result.title">Your optimised CV</h2>
-        <p class="ai-check"><span data-i18n="ai.check"> 🤖 can make mistakes — read the whole CV and check ☑️ names, dates, employers and skills before you send it.</span> <a href="/about" data-i18n="ai.check.link">Why? Read About →</a></p>
-        <p class="edit-hint" data-i18n="result.edit.hint">📝Click in the CV below to edit it — your changes are used for Copy and downloads.</p>
+        <p class="ai-check"><span data-i18n="ai.check">AI can make mistakes — read the whole CV and check names, dates, employers and skills before you send it.</span> <a href="/about" data-i18n="ai.check.link">Why? Read About →</a></p>
+        <p class="edit-hint" data-i18n="result.edit.hint">Click the CV below to edit it — your changes are used for Copy and downloads.</p>
         <div class="result-actions">
             <button type="button" id="copy-button" data-i18n="copy">Copy</button>
             <button type="button" id="download-button" data-i18n="download.txt">Download as .txt</button>
             <button type="button" id="download-pdf-button" data-i18n="download.pdf">Download as PDF</button>
+            <button type="button" id="download-docx-button" data-i18n="download.docx">Download as .docx</button>
             <button type="button" id="reset-button" data-i18n="reset">Reset</button>
         </div>
         <pre id="result-text" contenteditable="true" spellcheck="false"></pre>

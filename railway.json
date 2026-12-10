@@ -1,0 +1,1 @@
+{"$schema":"https://railway.app/railway.schema.json","deploy":{"healthcheckPath":"/","startCommand":"cd app && uvicorn main:app --host 0.0.0.0 --port $PORT"}}
