@@ -1,0 +1,543 @@
+/* Change 15 — Takuya Oshima aesthetics.
+   Dark, quiet, editorial, Japanese-minimalist.
+   Near-black background, white high-contrast serif type,
+   no cards, no rounded corners, no shadows, no filled buttons.
+   Hairline dividers instead of panels.
+   Landing background is space.jpg (not flowers), with a dark
+   overlay so white text stays legible, and slow white bubbles
+   drifting over it, like fireflies / dust in moonlight.
+   Font: Playfair Display (loaded in index.html), with Georgia /
+   Times as fallback if the font does not load. */
+
+:root {
+    --bg: #0b0b0c;
+    --bg-soft: #111111;
+    --text: #ffffff;
+    --muted: #a8a8a8;
+    --hairline: rgba(255, 255, 255, 0.28);
+    --hairline-soft: rgba(255, 255, 255, 0.16);
+    --serif: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--serif);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* Full-screen space background, fixed behind everything. */
+.space-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: #0b0b0c url("/static/space.jpg") center / cover no-repeat;
+}
+
+/* Dark overlay, so white text is legible over the stars. */
+.space-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(5, 5, 8, 0.72),
+        rgba(5, 5, 8, 0.55) 45%,
+        rgba(5, 5, 8, 0.82)
+    );
+}
+
+/* White bubbles / particles, drawn on a canvas in script.js. */
+#bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    /* Change 19 — wider, so the form (id="optimize-form"),
+       the job-description textarea, and the CV / analysis
+       text are easier to read. Was 720px. */
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+}
+
+/* Giant vertical word at the left edge, like Takuya's
+   WORKS / PROFILE / CONTACT. Subtle, desktop only. */
+.side-word {
+    position: fixed;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 72px;
+    letter-spacing: 0.35em;
+    color: rgba(255, 255, 255, 0.07);
+    z-index: 1;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 16px;
+    letter-spacing: 0.01em;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 30px;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+/* Change 16 — Divs are still transparent, but now clearly visible:
+   a fine white line all around each one, plus a soft shade
+   around it, and the text inside is centred. */
+
+section {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(255, 255, 255, 0.07);
+    padding: 32px 28px;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+/* Change 20 — Match analysis and Your optimised CV are
+   white with black text, so they are easy to read carefully.
+   The other sections stay transparent over space.jpg with
+   the bubbles, but these two are for reading, not for
+   looking at — white paper, black ink. */
+#analysis,
+#result {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+#analysis h2,
+#result h2 {
+    color: #111111;
+}
+
+#analysis .hint,
+#result .hint {
+    color: #555555;
+}
+
+#analysis-text,
+#result-text {
+    color: #111111;
+}
+
+/* Buttons inside the white result box: dark outline and
+   dark text, or white-on-white would be invisible. */
+#result .result-actions button {
+    border-color: #111111;
+    color: #111111;
+}
+
+#result .result-actions button:hover:not(:disabled) {
+    background: #111111;
+    color: #ffffff;
+}
+
+label {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 10px; 
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0 0 0px;
+}
+
+input[type="file"],
+textarea {
+    width: 100%;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    border-radius: 0;
+    padding: 12px 2px;
+    text-align: center;
+}
+
+input.file-input[type="file"]::file-selector-button {
+    display: block !important;
+    margin: 0 auto !important;
+    font-size: 16px !important;
+    padding: 2px 6px;
+    transition: padding 0.2s ease;
+}
+
+input.file-input[type="file"]::file-selector-button:hover {
+    padding: 7px 11px;
+}
+
+input.file-input[type="file"] {
+    text-align-last: center;
+}
+
+input[type="file"]:focus,
+textarea:focus {
+    outline: none;
+    border-bottom-color: #ffffff;
+    display: block !important;
+    margin: 0 auto !important;
+    font-size: 16px !important;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.field {
+    margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(255, 255, 255, 0.5);
+}
+
+.field2 {
+    margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(255, 255, 255, 0.5);
+}
+
+.file-selected {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline-soft);
+    font-size: 16px;
+    color: var(--text);
+    box-shadow: 0 4px 24px rgba(255, 255, 255, 0.5);
+}
+
+.file-selected.show {
+    display: block;
+    text-align: center;
+}
+
+button {
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    padding: 14px 28px;
+    border-radius: 0;
+    border: 1px solid #ffffff;
+    background: transparent;
+    color: #f3f0f0;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #ffffff;
+    color: #0b0b0c;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#submit-button {
+    width: 100%;
+    text-transform: uppercase;
+}
+
+#status {
+    color: var(--muted);
+    min-height: 1.5em;
+    margin: 20px 0 0;
+    text-align: center;
+}
+
+/* Change 21 — Waiting animation, shown while the CV is
+   being created. Centred, so it sits nicely in the form
+   section. The player is a fixed size so the page does
+   not jump when the animation starts. */
+#loading-animation {
+    margin: 24px 0 0;
+    text-align: center;
+}
+
+#lottie-player {
+    width: 280px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+#loading-text {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 8px 0 0;
+}
+
+#result,
+#analysis {
+    margin-top: 0;
+}
+
+#result h2,
+#analysis h2 {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#copy-button,
+#download-button,
+#download-pdf-button,
+#reset-button {
+    padding: 10px 18px;
+    font-size: 15px;
+}
+
+#result-text,
+#analysis-text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    /* Long CV / analysis text stays left-aligned inside the
+       centred box, so it stays readable. Headings, hints,
+       labels and buttons in the box are centred. */
+    text-align: left;
+}
+
+/* Change 26 — the optimised CV is editable on the page.
+   A faint outline when it has focus, so it is clear
+   the text can be changed; the hint above it says so. */
+.edit-hint {
+    color: #555555;
+    font-size: 15px;
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+#result-text[contenteditable="true"] {
+    cursor: text;
+}
+
+#result-text[contenteditable="true"]:focus {
+    outline: 1px dashed rgba(0, 0, 0, 0.4);
+    outline-offset: 6px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-top: 48px;
+}
+
+footer a,
+.top-nav a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+}
+
+footer a:hover,
+.top-nav a:hover {
+    border-bottom-color: #ffffff;
+}
+
+/* Change 24 — Language switcher in the top nav.
+   Small buttons, same hairline style as the rest of
+   the nav; the active language is filled white, the
+   others are outlines. */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lang-switch {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.lang-btn {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    border: 1px solid var(--hairline);
+}
+
+.lang-btn:hover:not(.active) {
+    background: transparent;
+    color: var(--text);
+    border-color: #ffffff;
+}
+
+.lang-btn.active {
+    background: #ffffff;
+    color: #0b0b0c;
+    border-color: #ffffff;
+}
+
+/* Change 23 — About page: a small top nav, and the About
+   sections keep the same transparent divs, but their text
+   is left-aligned (like the long CV text) so a page of
+   explanation stays easy to read. */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline-soft);
+}
+
+.about-section {
+    text-align: left;
+}
+
+.about-section h2 {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.about-section p {
+    font-size: 17px;
+    margin: 0 0 14px;
+}
+
+.about-steps,
+.checklist {
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 0 0 14px;
+    padding-left: 24px;
+}
+
+.about-steps li,
+.checklist li {
+    margin-bottom: 8px;
+}
+
+/* Change 23 — the AI warning, on the About page and as a
+   short reminder above the optimised CV on the home page. */
+.warning {
+    border-left: 1px solid #ffffff;
+    padding-left: 16px;
+}
+
+.ai-check {
+    color: #555555;
+    font-size: 15px;
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+.ai-check a {
+    color: #111111;
+}
+
+.suggest-link {
+    color: var(--text);
+    font-size: 18px;
+    border-bottom: 1px solid var(--hairline);
+    text-decoration: none;
+}
+
+.suggest-link:hover {
+    border-bottom-color: #ffffff;
+}
+
+@media (max-width: 1150px) {
+    /* Change 19 — the page is wider now, so hide the
+       giant vertical side word sooner, or it would
+       sit over the edge of the wider column. */
+    .side-word {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 48px 20px 32px;
+    }
+
+    section {
+        padding: 24px 18px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bubbles {
+        display: none;
+    }
+}

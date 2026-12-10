@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About — CareerCopilot AI</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="space-bg" aria-hidden="true"></div>
+<div class="side-word" aria-hidden="true">ABOUT</div>
+
+<main>
+
+    <!-- Change 24 — same language switcher as the home page:
+         English (default), Spanish, Portuguese, Italian. -->
+    <nav class="top-nav">
+        <a href="/" data-i18n="nav.back">← Back to the app</a>
+        <span class="nav-right">
+            <a href="/about" data-i18n="nav.about">About</a>
+            <span class="lang-switch" role="group" aria-label="Language">
+                <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+                <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+                <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+            </span>
+        </span>
+    </nav>
+
+    <header>
+        <span class="badge">CareerCopilot AI</span>
+        <h1 data-i18n="about.title">About this app</h1>
+        <p class="subtitle" data-i18n="about.subtitle">What it does, how the AI works, and why you should always check its work before you send a CV.</p>
+    </header>
+
+    <section class="about-section">
+        <h2 data-i18n="about.how">How it works</h2>
+        <ol class="about-steps">
+            <li data-i18n-html="about.step1"><strong>Upload your CV</strong> — a PDF or DOCX file. This is your master CV; the app reads the text from it and nothing else is added to it.</li>
+            <li data-i18n-html="about.step2"><strong>Paste the job description</strong> — copy the full description from the job advert.</li>
+            <li data-i18n-html="about.step3"><strong>Get your match analysis</strong> — an ATS match score, the skills that match, the keywords that are missing, and recommendations.</li>
+            <li data-i18n-html="about.step4"><strong>Get your optimised CV</strong> — a rewritten version of your CV, tailored to that job, which you can copy, download as .txt, or download as a formatted PDF.</li>
+        </ol>
+    </section>
+
+    <section class="about-section">
+        <h2 data-i18n="about.ai">How the AI works</h2>
+        <p data-i18n="about.ai.p1">Your CV text and the job description are sent to Google's Gemini AI, which compares them, works out the match score and missing keywords, and rewrites your CV in a clearer, more ATS-friendly way — stronger verbs, the job's keywords used naturally, and your experience described with the STAR approach (what you did, in what situation, and what came of it).</p>
+        <p data-i18n="about.ai.p2">The AI is told, in plain terms, never to invent anything: no experience, skills, certificates, education, job titles, achievements or numbers that are not already in your CV. If something is missing from your CV, it should improve the wording, not make it up.</p>
+        <p data-i18n="about.ai.note">Note: the optimised CV stays in the language of your CV and the job description — only the buttons and instructions on this page change language.</p>
+    </section>
+
+    <section class="about-section">
+        <h2 data-i18n="about.warn">AI can make mistakes — please check</h2>
+        <p class="warning" data-i18n="about.warn.p1">The AI can still get things wrong. It can misread a date, move a job to the wrong company, change a job title, drop a section, or reword a bullet so it no longer means what you meant. The match score is an estimate, not a guarantee — a high score does not mean you will get an interview, and a low score does not mean you are not qualified.</p>
+        <p data-i18n="about.warn.intro">So before you send a CV anywhere, read the whole optimised version carefully and check every line against your real CV. In particular, check:</p>
+        <ul class="checklist">
+            <li data-i18n="about.check1">Your name, job title and contact details</li>
+            <li data-i18n="about.check2">Every employer, job title and date — are they yours, in the right order?</li>
+            <li data-i18n="about.check3">Every skill, certificate and qualification — did you really have it?</li>
+            <li data-i18n="about.check4">Every number and achievement — is it true, and is it yours?</li>
+            <li data-i18n="about.check5">Anything the AI added that was not in your original CV — if you cannot prove it, take it out</li>
+        </ul>
+        <p data-i18n="about.warn.p2">If you find a mistake, fix it in the text before you download the PDF — the app gives you the CV to copy, so you are always the last editor, not the AI.</p>
+    </section>
+
+    <section class="about-section">
+        <h2 data-i18n="about.privacy">Your CV and privacy</h2>
+        <p data-i18n="about.privacy.p">Your uploaded file is read only to get its text, and the temporary copy is deleted straight after. This version of the app does not save your CV, your job descriptions, or your results — when you close the page, they are gone. The CV text is sent to Google Gemini to do the optimisation, so do not upload a CV with information you would not want an AI service to see.</p>
+    </section>
+
+    <section class="about-section">
+        <h2 data-i18n="about.suggest">Suggest a feature</h2>
+        <p data-i18n="about.suggest.p">Got an idea for something this app should do next — a cover letter, a different CV layout, interview questions? Tell us about it:</p>
+        <p><a class="suggest-link" href="https://github.com/Menoni-Studios/TheCvAIcopilotApp/issues/new" target="_blank" rel="noopener" data-i18n="about.suggest.link">Suggest a feature on GitHub →</a></p>
+        <p class="hint" data-i18n="about.suggest.hint">It opens a new issue on the project's GitHub page, where you can describe your suggestion.</p>
+    </section>
+
+    <footer>
+        <a href="/" data-i18n="footer.back">Back to the app</a> · <a href="https://github.com/Menoni-Studios/TheCvAIcopilotApp/issues/new" target="_blank" rel="noopener" data-i18n="footer.suggest">Suggest a feature</a><br>
+        <span data-i18n="footer.text">© 2026 CareerCopilot AI — We never invent experience, skills, or qualifications.</span>
+    </footer>
+
+</main>
+
+<script src="/static/i18n.js?v=2"></script>
+
+</body>
+</html>
