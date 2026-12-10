@@ -2,7 +2,7 @@
 
 AI-powered CV optimization and job matching app built with Python, FastAPI, PostgreSQL, and gemini.
 
-<div align="center"><img src="images/AIjob.jpg" alt="description" width="100%"></div>
+<div align="center"><img src="images/copApp.png" alt="description" width="100%"></div>
 
 ## ☑️Overview
 
