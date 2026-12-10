@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CareerCopilot AI — Optimise your CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=20261209-1">
+</head>
+
+<body>
+<div class="space-bg" aria-hidden="true"></div>
+<canvas id="bubbles" aria-hidden="true"></canvas>
+<!-- <div class="side-word" aria-hidden="true">CAREER COPILOT</div> -->
+
+<main>
+
+    <header>
+        <span class="badge">CareerCopilot AI</span>
+        <h1>Your best CV<br>version starts here</h1>
+        <p class="subtitle">Upload your CV, paste the job description, and get a version tailored to that role — without inventing anything.</p>
+    </header>
+
+    <section>
+        <form
+        id="optimize-form"
+        action="/optimize"
+        method="post"
+        enctype="multipart/form-data"
+        >
+
+            <div class="field">
+                <label for="cv_file">1. Upload your CV</label>
+                <p class="hint">PDF or DOCX. This stays as your master CV — we only improve the wording.</p>
+                <p class="hint">⬇️</p>
+                <input class="field-input"
+                id="cv_file"
+                type="file"
+                name="cv_file"
+                accept=".pdf,.docx"
+                required
+                >
+                <p class="file-selected" id="file-selected" hidden>😊 File selected: <span id="file-name"></span></p>
+            </div>
+
+            <div class="field2">
+                <label for="job_description">2. Paste the job description</label>
+                <p class="hint">Copy the full description from the job advert.</p>
+                <textarea
+                id="job_description"
+                name="job_description"
+                rows="10"
+                placeholder="Paste the job description here…"
+                required
+                ></textarea>
+            </div>
+
+            <button type="submit" id="submit-button">
+                3. Optimise my CV
+            </button>
+
+        </form>
+
+        <p id="status" role="status"></p>
+    </section>
+
+    <section id="analysis" hidden>
+        <h2>Match analysis</h2>
+        <p class="hint">Score, matching skills, missing keywords, and recommendations.</p>
+        <pre id="analysis-text"></pre>
+    </section>
+
+    <section id="result" hidden>
+        <h2>Your optimised CV</h2>
+        <div class="result-actions">
+            <button type="button" id="copy-button">Copy</button>
+            <button type="button" id="download-button">Download as .txt</button>
+            <button type="button" id="download-pdf-button">Download as PDF</button>
+        </div>
+        <pre id="result-text"></pre>
+    </section>
+
+    <footer>
+        © 2026 CareerCopilot AI — We never invent experience, skills, or qualifications.
+    </footer>
+
+</main>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
