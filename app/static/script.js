@@ -143,12 +143,25 @@ function parseAtsScore(analysis) {
     const clean = lines[i].replace(/\*/g, "");
     if (!/(?:OVERALL|ATS)\s+MATCH\s+SCORE/i.test(clean)) continue;
     // The value is on this line or the next non-blank one.
+    // Change 36 — the AI sometimes writes the bare number
+    // with no "/100" after it ("OVERALL MATCH SCORE:"
+    // then "73" on the next line, as Marcelo's screenshot
+    // showed), and the old pattern only accepted "73/100"
+    // or "73%", so the bar stayed hidden. A bare number
+    // is accepted too: after a colon on the heading line,
+    // or as the whole next line. Anchoring on the heading
+    // keeps stray numbers elsewhere from being picked up.
     for (let j = i; j < Math.min(lines.length, i + 3); j++) {
-      const m = lines[j].match(/(\d{1,3})\s*(?:\/\s*100|%)/);
+      const line = lines[j].replace(/\*/g, "");
+      const m =
+        line.match(/(\d{1,3})\s*(?:\/\s*100|%)/) ||
+        (j === i
+          ? line.match(/:\s*(\d{1,3})\b/)
+          : line.match(/^\s*(\d{1,3})\s*\.?\s*$/));
       if (m) {
         return Math.max(0, Math.min(100, parseInt(m[1], 10)));
       }
-      if (j > i && lines[j].trim() !== "") break;
+      if (j > i && line.trim() !== "") break;
     }
     return null;
   }

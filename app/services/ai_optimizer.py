@@ -176,7 +176,7 @@ OUTPUT FORMAT
 Return the response in this structure, exactly:
 
 OVERALL MATCH SCORE:
-[score]
+[score]/100
 
 SUB-SCORES:
 Skills [0-100]/100, Experience [0-100]/100, Education [0-100]/100, Format [0-100]/100
