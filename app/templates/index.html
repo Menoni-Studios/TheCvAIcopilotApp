@@ -99,6 +99,7 @@
     <section id="analysis" hidden>
         <h2 data-i18n="analysis.title">Match analysis</h2>
         <p class="hint" data-i18n="analysis.hint">Score, matching skills, missing keywords, and recommendations.</p>
+        <div id="ats-score" hidden></div>
         <div id="subscores" hidden></div>
         <pre id="analysis-text"></pre>
     </section>
@@ -126,7 +127,10 @@
 
 <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
 <script src="/static/i18n.js?v=2"></script>
-<script src="/static/script.js"></script>
+<!-- Change 32 — cache-buster, like i18n.js, so browsers
+     pick up script.js changes straight away. Bump the
+     version number whenever script.js changes. -->
+<script src="/static/script.js?v=2"></script>
 
 </body>
 </html>

@@ -432,6 +432,64 @@ button:disabled {
     text-align: center;
 }
 
+/* Change 32 — the overall ATS match score, big and bold
+   with a 0-100 bar at the top of the white Match
+   analysis box, so it is seen at first look. Same dark
+   on white as the sub-score bars, with the same thin
+   75% target line; the fill is grey below the target. */
+#ats-score {
+    text-align: center;
+    margin: 0 0 26px;
+}
+
+.ats-score-label {
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #111111;
+    margin: 0;
+}
+
+.ats-score-value {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #111111;
+    margin: 4px 0 12px;
+}
+
+.ats-score-bar {
+    position: relative;
+    height: 16px;
+    background: #e6e6e6;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.ats-score-fill {
+    height: 100%;
+    background: #111111;
+}
+
+.ats-score-fill.below {
+    background: #999999;
+}
+
+.ats-score-target {
+    position: absolute;
+    left: 75%;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: #111111;
+}
+
+.ats-score-note {
+    color: #555555;
+    font-size: 15px;
+    margin: 10px 0 0;
+}
+
 /* Change 26 — the optimised CV is editable on the page.
    A faint outline when it has focus, so it is clear
    the text can be changed; the hint above it says so. */
@@ -578,6 +636,24 @@ footer a:hover,
 
 .suggest-link:hover {
     border-bottom-color: #ffffff;
+}
+
+/* Change 32 — the example CV on the About page: the
+   sample PDF shown in a white frame, with a download
+   link under it. The frame keeps the A4 shape on any
+   screen, so the example looks like the real download. */
+.sample-cv {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1 / 1.3;
+    margin: 18px auto 14px;
+    border: 1px solid var(--hairline);
+    background: #ffffff;
+}
+
+.sample-download {
+    text-align: center;
 }
 
 @media (max-width: 1150px) {

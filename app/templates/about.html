@@ -44,7 +44,7 @@
             <li data-i18n-html="about.step1"><strong>Upload your CV</strong> — a PDF or DOCX file. This is your master CV; the app reads the text from it and nothing else is added to it.</li>
             <li data-i18n-html="about.step2"><strong>Paste the job description</strong> — copy the full description from the job advert.</li>
             <li data-i18n-html="about.step3"><strong>Get your match analysis</strong> — an ATS match score, the skills that match, the keywords that are missing, and recommendations.</li>
-            <li data-i18n-html="about.step4"><strong>Get your optimised CV</strong> — a rewritten version of your CV, tailored to that job, which you can copy, download as .txt, or download as a formatted PDF.</li>
+            <li data-i18n-html="about.step4"><strong>Get your optimised CV</strong> — a rewritten version of your CV, tailored to that job, which you can edit on the page, copy, or download as .txt, PDF or .docx.</li>
         </ol>
     </section>
 
@@ -53,6 +53,27 @@
         <p data-i18n="about.ai.p1">Your CV text and the job description are sent to Google's Gemini AI, which compares them, works out the match score and missing keywords, and rewrites your CV in a clearer, more ATS-friendly way — stronger verbs, the job's keywords used naturally, and your experience described with the STAR approach (what you did, in what situation, and what came of it).</p>
         <p data-i18n="about.ai.p2">The AI is told, in plain terms, never to invent anything: no experience, skills, certificates, education, job titles, achievements or numbers that are not already in your CV. If something is missing from your CV, it should improve the wording, not make it up.</p>
         <p data-i18n="about.ai.note">Note: the optimised CV stays in the language of your CV and the job description — only the buttons and instructions on this page change language.</p>
+    </section>
+
+    <!-- Change 32 — why the CV has this format, and an
+         example to look at (Marcelo's request). -->
+    <section class="about-section">
+        <h2 data-i18n="about.format">Why your CV looks like this</h2>
+        <p data-i18n="about.format.p">Your optimised CV is deliberately clean and straightforward — no fancy design. That is not a lack of imagination; it is what works. Most employers first run your CV through ATS software (an applicant tracking system) that reads it top to bottom looking for job titles, dates and keywords. A fancy layout with columns, tables or graphics can confuse that software and scramble your experience before a human ever sees it. So the format follows a few simple rules:</p>
+        <ul class="checklist">
+            <li data-i18n="about.format.b1">One clean column with standard headings — Summary, Professional Experience, Education, Skills — so both the software and the recruiter find everything where they expect it.</li>
+            <li data-i18n="about.format.b2">No photo, no date of birth, no marital status. In Ireland employers do not expect them on a CV, and leaving them out keeps the focus on your experience and avoids bias in screening.</li>
+            <li data-i18n="about.format.b3">Job titles and dates are easy to find, and each job is described in short plain bullets — recruiters often scan a CV in seconds.</li>
+            <li data-i18n="about.format.b4">The wording uses the job advert's keywords naturally, but only for experience and skills you really have. Nothing is invented.</li>
+        </ul>
+    </section>
+
+    <section class="about-section">
+        <h2 data-i18n="about.sample">See an example CV</h2>
+        <p data-i18n="about.sample.p">This is the format your optimised CV is downloaded in — a fictional example, made with this app, so you can see exactly what an employer would receive.</p>
+        <iframe class="sample-cv" src="/static/sample-cv.pdf" title="Example CV (PDF)"></iframe>
+        <p class="sample-download"><a class="suggest-link" href="/static/sample-cv.pdf" download data-i18n="about.sample.download">Download the example CV (PDF) →</a></p>
+        <p class="hint" data-i18n="about.sample.hint">If the preview does not load on your phone, use the download link instead.</p>
     </section>
 
     <section class="about-section">

@@ -3,6 +3,13 @@
 // over the space background, and twinkle / fade.
 // Canvas is fixed behind the content, pointer-events: none.
 // Skipped entirely if the user prefers reduced motion.
+// Change 32 — Marcelo could not see the bubbles on the live
+// site, so they are bigger, brighter and a little more
+// numerous now: still slow and quiet, but unmistakable
+// against the starfield. The reduced-motion skip stays:
+// it is the correct accessibility behaviour, and visitors
+// who ask their system for less motion should not get
+// drifting particles.
 (function bubbles() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const canvas = document.getElementById("bubbles");
@@ -12,14 +19,14 @@
   function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-    const count = Math.min(70, Math.floor((width * height) / 22000));
+    const count = Math.min(90, Math.floor((width * height) / 16000));
     dots = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 0.8 + Math.random() * 5,
+      r: 1.2 + Math.random() * 5.8,
       vy: -(0.08 + Math.random() * 0.25),
       vx: (Math.random() - 0.5) * 0.15,
-      alpha: 0.25 + Math.random() * 0.6,
+      alpha: 0.45 + Math.random() * 0.55,
       twinkle: 0.002 + Math.random() * 0.008,
       phase: Math.random() * Math.PI * 2,
     }));
@@ -30,16 +37,16 @@
       d.y += d.vy;
       d.x += d.vx;
       d.phase += d.twinkle;
-      const a = d.alpha * (0.6 + 0.4 * Math.sin(d.phase));
+      const a = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
       if (d.y < -10) { d.y = height + 10; d.x = Math.random() * width; }
       if (d.x < -10) d.x = width + 10;
       if (d.x > width + 10) d.x = -10;
-      const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 3);
+      const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
       glow.addColorStop(0, `rgba(255,255,255,${a})`);
       glow.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r * 3, 0, Math.PI * 2);
+      ctx.arc(d.x, d.y, d.r * 4, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = `rgba(255,255,255,${a})`;
       ctx.beginPath();
@@ -71,6 +78,7 @@ const fileNameEl = document.getElementById("file-name");
 const statusEl = document.getElementById("status");
 const analysisSection = document.getElementById("analysis");
 const analysisText = document.getElementById("analysis-text");
+const atsScoreEl = document.getElementById("ats-score");
 const subscoresEl = document.getElementById("subscores");
 const resultSection = document.getElementById("result");
 const resultText = document.getElementById("result-text");
@@ -162,6 +170,78 @@ function hideLoading() {
     }
   }
   if (loadingEl) loadingEl.hidden = true;
+}
+
+// Change 32 — The overall ATS match score, big and bold
+// with a 0-100 bar, at the top of the Match analysis box,
+// so it is the first thing the user sees (Marcelo's
+// request). parseAtsScore() reads the score back out of
+// the analysis text, tolerantly: the value may sit on the
+// same line as "ATS MATCH SCORE:" or on the line below
+// it (the live AI writes it on the line below), with bold
+// markers, as "85/100" or "85%". It anchors on the words
+// ATS MATCH SCORE, so a sub-score value can never be
+// picked up by mistake, and it returns null when no score
+// is found — in that case nothing extra is shown and the
+// page looks exactly as before.
+function parseAtsScore(analysis) {
+  if (!analysis) return null;
+  const lines = analysis.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const clean = lines[i].replace(/\*/g, "");
+    if (!/ATS\s+MATCH\s+SCORE/i.test(clean)) continue;
+    // The value is on this line or the next non-blank one.
+    for (let j = i; j < Math.min(lines.length, i + 3); j++) {
+      const m = lines[j].match(/(\d{1,3})\s*(?:\/\s*100|%)/);
+      if (m) {
+        return Math.max(0, Math.min(100, parseInt(m[1], 10)));
+      }
+      if (j > i && lines[j].trim() !== "") break;
+    }
+    return null;
+  }
+  return null;
+}
+
+// Change 32 — draw the big score above the sub-score
+// bars. Built with createElement, never innerHTML, for
+// the same reason as the sub-scores: nothing from the
+// AI's text can reach the page as markup. The bar carries
+// the same thin 75% target line as the sub-score bars,
+// and the fill is grey below the target, black at or
+// above it. If parseAtsScore finds nothing, the block
+// stays hidden and the page looks as before.
+function renderAtsScore(analysis) {
+  if (!atsScoreEl) return;
+  const score = parseAtsScore(analysis);
+  atsScoreEl.textContent = "";
+  if (score === null) {
+    atsScoreEl.hidden = true;
+    return;
+  }
+  const label = document.createElement("p");
+  label.className = "ats-score-label";
+  label.textContent = tr("atsscore.title");
+  const value = document.createElement("p");
+  value.className = "ats-score-value";
+  value.textContent = score + "/100";
+  const bar = document.createElement("div");
+  bar.className = "ats-score-bar";
+  const fill = document.createElement("div");
+  fill.className = "ats-score-fill" + (score < SUBSCORE_TARGET ? " below" : "");
+  fill.style.width = score + "%";
+  const target = document.createElement("div");
+  target.className = "ats-score-target";
+  bar.appendChild(fill);
+  bar.appendChild(target);
+  const note = document.createElement("p");
+  note.className = "ats-score-note";
+  note.textContent = tr("atsscore.note");
+  atsScoreEl.appendChild(label);
+  atsScoreEl.appendChild(value);
+  atsScoreEl.appendChild(bar);
+  atsScoreEl.appendChild(note);
+  atsScoreEl.hidden = false;
 }
 
 // Change 31 — Sub-scores, Jobscan-style (competitor
@@ -410,6 +490,7 @@ form.addEventListener("submit", async (event) => {
   analysisSection.hidden = true;
   resultSection.hidden = true;
   analysisText.textContent = "";
+  if (atsScoreEl) atsScoreEl.hidden = true;
   if (subscoresEl) subscoresEl.hidden = true;
   resultText.textContent = "";
   lastResult = "";
@@ -439,6 +520,7 @@ form.addEventListener("submit", async (event) => {
     lastCvOriginal = lastCv || lastResult;
 
     if (lastAnalysis) {
+      renderAtsScore(lastAnalysis);
       renderSubScores(lastAnalysis);
       analysisText.textContent = lastAnalysis;
       analysisSection.hidden = false;
