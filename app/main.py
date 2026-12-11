@@ -7,7 +7,7 @@ import io
 import tempfile
 import os
 
-from services.ai_optimizer import optimize_cv
+from services.ai_optimizer import optimize_cv, write_cover_letter
 from services.cv_parser import extract_text
 from services.job_analyzer import analyze_match
 
@@ -72,6 +72,34 @@ async def optimize(
         )
 
     return {"optimized_cv": optimized_cv}
+
+
+# Change 38 — cover letter for the same job, written from
+# the optimised CV on the page (including the user's edits)
+# and the job description they pasted. One extra AI call,
+# only when the user clicks the button.
+@app.post("/cover-letter")
+async def cover_letter(
+    optimized_cv: str = Form(""),
+    job_description: str = Form(""),
+):
+    if not optimized_cv.strip() or not job_description.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="A CV and a job description are both needed for a cover letter.",
+        )
+
+    try:
+        letter = write_cover_letter(optimized_cv, job_description)
+    except RuntimeError as exc:
+        # Missing GEMINI_API_KEY, and other setup errors
+        raise HTTPException(status_code=503, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502, detail=f"AI service failed: {exc}"
+        )
+
+    return {"cover_letter": letter}
 
 
 # The form in index.html used to post here, keep it as an alias

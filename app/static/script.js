@@ -34,6 +34,12 @@ const downloadButton = document.getElementById("download-button");
 const downloadPdfButton = document.getElementById("download-pdf-button");
 const downloadDocxButton = document.getElementById("download-docx-button");
 const resetButton = document.getElementById("reset-button");
+const coverButton = document.getElementById("cover-button");
+const coverSection = document.getElementById("cover-letter");
+const coverText = document.getElementById("cover-text");
+const coverCopyButton = document.getElementById("cover-copy-button");
+const coverDownloadButton = document.getElementById("cover-download-button");
+const jobDescriptionEl = document.getElementById("job_description");
 const submitButton = document.getElementById("submit-button");
 const loadingEl = document.getElementById("loading-animation");
 const loadingTextEl = document.getElementById("loading-text");
@@ -515,6 +521,8 @@ form.addEventListener("submit", async (event) => {
   showLoading();
   analysisSection.hidden = true;
   resultSection.hidden = true;
+  if (coverSection) coverSection.hidden = true;
+  if (coverText) coverText.textContent = "";
   analysisText.textContent = "";
   if (atsScoreEl) atsScoreEl.hidden = true;
   if (subscoresEl) subscoresEl.hidden = true;
@@ -660,3 +668,58 @@ downloadDocxButton.addEventListener("click", async () => {
     statusEl.textContent = tr("status.docx.error") + " " + error.message;
   }
 });
+
+// Change 38 — Generate cover letter: one extra AI call,
+// only when the user clicks. It sends the optimised CV
+// on the page (lastCv, so edits count) and the job
+// description from the form, and shows the letter in
+// its own white section under the CV, editable like
+// the CV, with Copy and Download as .txt.
+if (coverButton) {
+  coverButton.addEventListener("click", async () => {
+    if (!lastCv && !lastResult) return;
+    coverButton.disabled = true;
+    statusEl.textContent = tr("status.cover.making");
+    try {
+      const formData = new FormData();
+      formData.append("optimized_cv", lastCv || lastResult);
+      formData.append("job_description", jobDescriptionEl ? jobDescriptionEl.value : "");
+      const response = await fetch("/cover-letter", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        statusEl.textContent = tr("status.error") + " " + (data.detail || response.status);
+        return;
+      }
+      coverText.textContent = data.cover_letter || "";
+      coverSection.hidden = false;
+      coverSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      statusEl.textContent = tr("status.cover.done");
+    } catch (error) {
+      statusEl.textContent = tr("status.cover.error") + " " + error.message;
+    } finally {
+      coverButton.disabled = false;
+    }
+  });
+}
+
+if (coverCopyButton) {
+  coverCopyButton.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(coverText.textContent);
+    statusEl.textContent = tr("status.copied");
+  });
+}
+
+if (coverDownloadButton) {
+  coverDownloadButton.addEventListener("click", () => {
+    const blob = new Blob([coverText.textContent], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "cover-letter.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+}

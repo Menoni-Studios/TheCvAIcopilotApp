@@ -263,3 +263,64 @@ JOB DESCRIPTION
 """
 
     return ask_ai(prompt)
+
+
+def write_cover_letter(cv_text, job_text):
+    """Change 38 — a cover letter for the same job, written
+    from the optimised CV the user is looking at (including
+    any edits they made on the page). Same truthfulness
+    rules as the CV: nothing invented, only what is in
+    the CV, matched to what the job description asks for.
+    """
+    prompt = f"""
+You are CareerCopilot AI, an expert CV writer and career coach.
+
+Write a cover letter for the candidate, for the target role below,
+based only on the candidate's CV.
+
+=================================================
+ABSOLUTE RULES
+=================================================
+
+1. Never invent work experience, skills, certifications,
+   education, job titles, achievements, metrics or numbers.
+2. Use only information available in the CV.
+3. Do not claim the candidate has experience they do not possess.
+4. If the job description names the company, address the letter
+   to that company; if it does not, use "Dear Hiring Manager,".
+5. Sign off with the candidate's name from the CV.
+6. Write in the same language as the job description.
+
+=================================================
+STRUCTURE
+=================================================
+
+- Greeting line.
+- Opening paragraph: the role being applied for and a one-line
+  summary of who the candidate is.
+- One or two short paragraphs connecting the candidate's real
+  experience and skills from the CV to the most important
+  requirements in the job description. Be specific, not generic.
+- Closing paragraph: enthusiasm for the role and availability
+  for an interview.
+- Sign-off and the candidate's name.
+
+Keep it to about 300 words. Professional, warm, plain language.
+No clichés like "I am writing to express my interest" — start
+directly. Return only the cover letter text, no headings,
+no analysis, no explanations.
+
+=================================================
+CANDIDATE CV
+=================================================
+
+{cv_text}
+
+=================================================
+TARGET JOB DESCRIPTION
+=================================================
+
+{job_text}
+"""
+
+    return ask_ai(prompt)

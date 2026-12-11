@@ -114,8 +114,22 @@
             <button type="button" id="download-pdf-button" data-i18n="download.pdf">Download as PDF</button>
             <button type="button" id="download-docx-button" data-i18n="download.docx">Download as .docx</button>
             <button type="button" id="reset-button" data-i18n="reset">Reset</button>
+            <button type="button" id="cover-button" data-i18n="cover.button">Generate cover letter</button>
         </div>
         <pre id="result-text" contenteditable="true" spellcheck="false"></pre>
+    </section>
+
+    <!-- Change 38 — the cover letter appears here after the
+         user clicks Generate cover letter. White box, black
+         text, editable on the page like the CV. -->
+    <section id="cover-letter" hidden>
+        <h2 data-i18n="cover.title">Your cover letter</h2>
+        <p class="edit-hint" data-i18n="cover.hint">Written from your optimised CV and the job description. Click it to edit — check it before you send it.</p>
+        <div class="result-actions">
+            <button type="button" id="cover-copy-button" data-i18n="copy">Copy</button>
+            <button type="button" id="cover-download-button" data-i18n="download.txt">Download as .txt</button>
+        </div>
+        <pre id="cover-text" contenteditable="true" spellcheck="false"></pre>
     </section>
 
     <footer>
@@ -135,11 +149,11 @@
      (about.format, about.format.p, ...) instead of the
      text. Bump this version whenever i18n.js changes,
      same rule as script.js. -->
-<script src="/static/i18n.js?v=4"></script>
+<script src="/static/i18n.js?v=5"></script>
 <!-- Change 32 — cache-buster, like i18n.js, so browsers
      pick up script.js changes straight away. Bump the
      version number whenever script.js changes. -->
-<script src="/static/script.js?v=6"></script>
+<script src="/static/script.js?v=7"></script>
 
 </body>
 </html>

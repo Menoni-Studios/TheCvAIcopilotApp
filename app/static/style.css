@@ -139,9 +139,11 @@ section {
    white with black text, so they are easy to read carefully.
    The other sections stay transparent over space.jpg with
    the bubbles, but these two are for reading, not for
-   looking at — white paper, black ink. */
+   looking at — white paper, black ink.
+   Change 38 — the cover letter section is the same. */
 #analysis,
-#result {
+#result,
+#cover-letter {
     background: #ffffff;
     color: #111111;
     border: 1px solid rgba(0, 0, 0, 0.18);
@@ -149,28 +151,33 @@ section {
 }
 
 #analysis h2,
-#result h2 {
+#result h2,
+#cover-letter h2 {
     color: #111111;
 }
 
 #analysis .hint,
-#result .hint {
+#result .hint,
+#cover-letter .hint {
     color: #555555;
 }
 
 #analysis-text,
-#result-text {
+#result-text,
+#cover-text {
     color: #111111;
 }
 
 /* Buttons inside the white result box: dark outline and
    dark text, or white-on-white would be invisible. */
-#result .result-actions button {
+#result .result-actions button,
+#cover-letter .result-actions button {
     border-color: #111111;
     color: #111111;
 }
 
-#result .result-actions button:hover:not(:disabled) {
+#result .result-actions button:hover:not(:disabled),
+#cover-letter .result-actions button:hover:not(:disabled) {
     background: #111111;
     color: #ffffff;
 }
@@ -507,11 +514,13 @@ button:disabled {
     text-align: center;
 }
 
-#result-text[contenteditable="true"] {
+#result-text[contenteditable="true"],
+#cover-text[contenteditable="true"] {
     cursor: text;
 }
 
-#result-text[contenteditable="true"]:focus {
+#result-text[contenteditable="true"]:focus,
+#cover-text[contenteditable="true"]:focus {
     outline: 1px dashed rgba(0, 0, 0, 0.4);
     outline-offset: 6px;
 }
