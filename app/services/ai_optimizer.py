@@ -179,16 +179,20 @@ the target role from whatever real information exists:
 - Write the PROFILE from the strongest real facts available,
   even if the original had no profile at all.
 - If a section has no information at all in the original,
-  still print the section with one placeholder line in
-  square brackets for the user to fill in or delete, for
-  example: [Add your certifications here, or delete this section]
+  still print the section with one placeholder line
+  for the user to fill in or delete, for
+  example: Add your certifications here, or delete this section
 
-Square brackets are only for personal facts the user must
-supply themselves — name, contact details, job title,
-company, dates, degree, institution — and only in those
-few places. Never put a whole sentence or bullet in
-brackets: a CV full of brackets looks broken, and the
-user will not know where to start editing.
+Do not use square brackets anywhere in the CV. A CV
+full of brackets looks broken, and the user will not
+know where to start editing. Where a personal fact is
+missing — name, contact details, job title, company,
+dates, degree, institution — write the placeholder as
+plain words the user replaces, like a template:
+Your Name, Job Title | Company Name,
+Month Year - Present | Location, Degree | Institution.
+When the CV contains no real jobs, print one EXPERIENCE
+entry as the base, not several invented ones.
 
 For the PROFILE and the EXPERIENCE bullets, always write
 real, professional sentences tailored to the target role,
@@ -310,8 +314,8 @@ Always include all six sections, in that order, even when
 the original CV is missing one of them. The name, title and
 contact lines at the top have no heading. If a section has
 no information in the original CV, print the heading with
-one placeholder line in square brackets for the user to
-fill in or delete — this applies to CERTIFICATIONS in
+one placeholder line for the user to fill in or
+delete — this applies to CERTIFICATIONS in
 particular: print it every time. Languages go in
 ADDITIONAL STRENGTHS, with their level.
 Use the exact section headings above, in capitals, on their own
