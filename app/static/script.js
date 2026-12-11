@@ -1,64 +1,11 @@
-// Change 15 — White bubbles, like Takuya Oshima's site.
-// Dozens of glowing white dots drift slowly up and sideways
-// over the space background, and twinkle / fade.
-// Canvas is fixed behind the content, pointer-events: none.
-// Skipped entirely if the user prefers reduced motion.
-// Change 32 — Marcelo could not see the bubbles on the live
-// site, so they are bigger, brighter and a little more
-// numerous now: still slow and quiet, but unmistakable
-// against the starfield. The reduced-motion skip stays:
-// it is the correct accessibility behaviour, and visitors
-// who ask their system for less motion should not get
-// drifting particles.
-(function bubbles() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = document.getElementById("bubbles");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let width = 0, height = 0, dots = [];
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    const count = Math.min(90, Math.floor((width * height) / 16000));
-    dots = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 1.2 + Math.random() * 5.8,
-      vy: -(0.08 + Math.random() * 0.25),
-      vx: (Math.random() - 0.5) * 0.15,
-      alpha: 0.45 + Math.random() * 0.55,
-      twinkle: 0.002 + Math.random() * 0.008,
-      phase: Math.random() * Math.PI * 2,
-    }));
-  }
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    for (const d of dots) {
-      d.y += d.vy;
-      d.x += d.vx;
-      d.phase += d.twinkle;
-      const a = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
-      if (d.y < -10) { d.y = height + 10; d.x = Math.random() * width; }
-      if (d.x < -10) d.x = width + 10;
-      if (d.x > width + 10) d.x = -10;
-      const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
-      glow.addColorStop(0, `rgba(255,255,255,${a})`);
-      glow.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r * 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener("resize", resize);
-  resize();
-  draw();
-})();
+// Change 33 — the white bubbles moved to their own
+// file, app/static/bubbles.js, which both the home
+// page and the About page load. They used to live
+// here, at the top of script.js, but the About page
+// cannot load script.js (it expects the optimise
+// form), so the About page never had bubbles. The
+// bubble size and brightness in bubbles.js are the
+// original Change 15 values.
 
 // Change 9 + 12 — Show the result on the page, split into two parts.
 // The form used to do a normal submit, so the browser just showed

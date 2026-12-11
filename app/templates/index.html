@@ -126,11 +126,14 @@
 </main>
 
 <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+<!-- Change 33 — the bubbles have their own file, loaded
+     by both pages. Bump the version when it changes. -->
+<script src="/static/bubbles.js?v=1"></script>
 <script src="/static/i18n.js?v=2"></script>
 <!-- Change 32 — cache-buster, like i18n.js, so browsers
      pick up script.js changes straight away. Bump the
      version number whenever script.js changes. -->
-<script src="/static/script.js?v=2"></script>
+<script src="/static/script.js?v=3"></script>
 
 </body>
 </html>
