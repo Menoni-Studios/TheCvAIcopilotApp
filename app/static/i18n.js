@@ -107,10 +107,10 @@
       "about.format.b2": "No photo, no date of birth, no marital status. In Ireland employers do not expect them on a CV, and leaving them out keeps the focus on your experience and avoids bias in screening.",
       "about.format.b3": "Job titles and dates are easy to find, and each job is described in short plain bullets — recruiters often scan a CV in seconds.",
       "about.format.b4": "The wording uses the job advert's keywords naturally, but only for experience and skills you really have. Nothing is invented.",
-      "about.sample": "See an example CV",
-      "about.sample.p": "This is the format your optimised CV is downloaded in — a fictional example, made with this app, so you can see exactly what an employer would receive.",
+      "about.sample": "Example CV",
+      "about.sample.p": "This is an example of the format your optimised CV is downloaded in — clean and straightforward, so you can see exactly what an employer would receive.",
       "about.sample.download": "Download the example CV (PDF) →",
-      "about.sample.hint": "If the preview does not load on your phone, use the download link instead."
+      "about.sample.hint": "Tap the image to open the full-size PDF."
     },
     es: {
       "nav.about": "Acerca de",
@@ -198,10 +198,10 @@
       "about.format.b2": "Sin foto, sin fecha de nacimiento, sin estado civil. En Irlanda las empresas no los esperan en un CV, y omitirlos mantiene el foco en tu experiencia y evita sesgos en la selección.",
       "about.format.b3": "Los puestos y las fechas se encuentran fácilmente, y cada trabajo se describe en viñetas cortas y claras: quien selecciona suele revisar un CV en segundos.",
       "about.format.b4": "El texto usa las palabras clave del anuncio de forma natural, pero solo para la experiencia y las habilidades que realmente tienes. No se inventa nada.",
-      "about.sample": "Mira un CV de ejemplo",
-      "about.sample.p": "Este es el formato en el que se descarga tu CV optimizado: un ejemplo ficticio, hecho con esta app, para que veas exactamente lo que recibiría una empresa.",
+      "about.sample": "CV de ejemplo",
+      "about.sample.p": "Este es un ejemplo del formato en el que se descarga tu CV optimizado: limpio y directo, para que veas exactamente lo que recibiría una empresa.",
       "about.sample.download": "Descargar el CV de ejemplo (PDF) →",
-      "about.sample.hint": "Si la vista previa no carga en tu teléfono, usa el enlace de descarga."
+      "about.sample.hint": "Toca la imagen para abrir el PDF a tamaño completo."
     },
     pt: {
       "nav.about": "Sobre",
@@ -289,10 +289,10 @@
       "about.format.b2": "Sem fotografia, sem data de nascimento, sem estado civil. Na Irlanda, as empresas não os esperam num CV, e omiti-los mantém o foco na sua experiência e evita preconceitos na seleção.",
       "about.format.b3": "Os cargos e as datas encontram-se facilmente, e cada trabalho é descrito em tópicos curtos e claros — os recrutadores costumam analisar um CV em segundos.",
       "about.format.b4": "O texto usa as palavras-chave do anúncio de forma natural, mas apenas para a experiência e as competências que realmente tem. Nada é inventado.",
-      "about.sample": "Veja um CV de exemplo",
-      "about.sample.p": "Este é o formato em que o seu CV otimizado é descarregado — um exemplo fictício, feito com esta aplicação, para ver exatamente o que uma empresa receberia.",
+      "about.sample": "CV de exemplo",
+      "about.sample.p": "Este é um exemplo do formato em que o seu CV otimizado é descarregado — limpo e direto, para ver exatamente o que uma empresa receberia.",
       "about.sample.download": "Descarregar o CV de exemplo (PDF) →",
-      "about.sample.hint": "Se a pré-visualização não carregar no seu telemóvel, use a ligação de descarga."
+      "about.sample.hint": "Toque na imagem para abrir o PDF em tamanho completo."
     },
     it: {
       "nav.about": "Info",
@@ -380,10 +380,10 @@
       "about.format.b2": "Nessuna foto, nessuna data di nascita, nessuno stato civile. In Irlanda le aziende non se li aspettano in un CV, e ometterli mantiene il focus sulla tua esperienza ed evita pregiudizi nella selezione.",
       "about.format.b3": "Ruoli e date si trovano facilmente, e ogni lavoro è descritto in punti elenco brevi e chiari: chi seleziona spesso scorre un CV in pochi secondi.",
       "about.format.b4": "Il testo usa le parole chiave dell'annuncio in modo naturale, ma solo per l'esperienza e le competenze che hai davvero. Non viene inventato nulla.",
-      "about.sample": "Guarda un CV di esempio",
-      "about.sample.p": "Questo è il formato in cui viene scaricato il tuo CV ottimizzato: un esempio fittizio, realizzato con questa app, così puoi vedere esattamente cosa riceverebbe un'azienda.",
+      "about.sample": "CV di esempio",
+      "about.sample.p": "Questo è un esempio del formato in cui viene scaricato il tuo CV ottimizzato: pulito e diretto, così puoi vedere esattamente cosa riceverebbe un'azienda.",
       "about.sample.download": "Scarica il CV di esempio (PDF) →",
-      "about.sample.hint": "Se l'anteprima non si carica sul telefono, usa il link di download."
+      "about.sample.hint": "Tocca l'immagine per aprire il PDF a dimensione intera."
     }
   };
 

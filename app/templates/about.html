@@ -73,11 +73,15 @@
     </section>
 
     <section class="about-section">
-        <h2 data-i18n="about.sample">See an example CV</h2>
-        <p data-i18n="about.sample.p">This is the format your optimised CV is downloaded in — a fictional example, made with this app, so you can see exactly what an employer would receive.</p>
-        <iframe class="sample-cv" src="/static/sample-cv.pdf" title="Example CV (PDF)"></iframe>
-        <p class="sample-download"><a class="suggest-link" href="/static/sample-cv.pdf" download data-i18n="about.sample.download">Download the example CV (PDF) →</a></p>
-        <p class="hint" data-i18n="about.sample.hint">If the preview does not load on your phone, use the download link instead.</p>
+        <h2 data-i18n="about.sample">Example CV</h2>
+        <p data-i18n="about.sample.p">This is an example of the format your optimised CV is downloaded in — clean and straightforward, so you can see exactly what an employer would receive.</p>
+        <!-- Change 34 — Marcelo's example CV, shown as a
+             picture filling the full width of the section
+             so it can be read clearly. Tapping it opens
+             the full-size PDF. -->
+        <a href="/static/example-cv.pdf" target="_blank" rel="noopener"><img class="example-cv" src="/static/example-cv.png" alt="Example CV"></a>
+        <p class="sample-download"><a class="suggest-link" href="/static/example-cv.pdf" download data-i18n="about.sample.download">Download the example CV (PDF) →</a></p>
+        <p class="hint" data-i18n="about.sample.hint">Tap the image to open the full-size PDF.</p>
     </section>
 
     <section class="about-section">
@@ -117,7 +121,11 @@
      page can load them without script.js (which expects
      the optimise form). Bump the version when it changes. -->
 <script src="/static/bubbles.js?v=1"></script>
-<script src="/static/i18n.js?v=2"></script>
+<!-- Change 34 — i18n.js bumped to ?v=3: Change 32 added
+     new translation keys but kept ?v=2, so browsers with
+     the old file cached showed raw key names instead of
+     text. Bump whenever i18n.js changes. -->
+<script src="/static/i18n.js?v=3"></script>
 
 </body>
 </html>
