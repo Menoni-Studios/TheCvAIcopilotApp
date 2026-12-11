@@ -212,6 +212,64 @@ function renderAtsScore(analysis) {
   atsScoreEl.hidden = false;
 }
 
+// Change 37 — Remove the raw score lines from the
+// analysis text once they are drawn as bars above it,
+// so the same numbers are not repeated without bars
+// underneath (Marcelo's screenshot showed "OVERALL
+// MATCH SCORE: 66/100" and the SUB-SCORES line again
+// below the breakdown). A block is only removed when
+// its bar was actually drawn — if a score could not be
+// parsed, its raw line stays, so no number is lost.
+// The removal mirrors the parsers: the overall heading
+// plus its value line, and the SUB-SCORES heading plus
+// the score lines after it.
+function stripScoreLines(analysis) {
+  if (!analysis) return analysis;
+  const lines = analysis.split("\n");
+  const drop = new Set();
+  const clean = (line) => line.replace(/\*/g, "");
+
+  if (parseAtsScore(analysis) !== null) {
+    for (let i = 0; i < lines.length; i++) {
+      if (!/(?:OVERALL|ATS)\s+MATCH\s+SCORE/i.test(clean(lines[i]))) continue;
+      drop.add(i);
+      // The value may sit on the next non-blank line.
+      for (let j = i + 1; j < Math.min(lines.length, i + 3); j++) {
+        const line = clean(lines[j]).trim();
+        if (line === "") continue;
+        if (/^\d{1,3}\s*(?:\/\s*100|%)?\.?$/.test(line)) drop.add(j);
+        break;
+      }
+      break;
+    }
+  }
+
+  if (parseSubScores(analysis).length > 0) {
+    for (let i = 0; i < lines.length; i++) {
+      if (!/SUB[-\s]?SCORES/i.test(clean(lines[i]))) continue;
+      drop.add(i);
+      let seenScore = /\d{1,3}\s*\/\s*100/.test(lines[i]);
+      for (let j = i + 1; j < Math.min(lines.length, i + 6); j++) {
+        if (/\d{1,3}\s*\/\s*100/.test(lines[j])) {
+          drop.add(j);
+          seenScore = true;
+          continue;
+        }
+        if (!seenScore && lines[j].trim() === "") continue;
+        break;
+      }
+      break;
+    }
+  }
+
+  if (drop.size === 0) return analysis;
+  return lines
+    .filter((_, i) => !drop.has(i))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 // Change 31 — Sub-scores, Jobscan-style (competitor
 // research, Tier 1 idea 1): the AI is asked to write one
 // line "SUB-SCORES: Skills 82/100, Experience 90/100,
@@ -490,7 +548,14 @@ form.addEventListener("submit", async (event) => {
     if (lastAnalysis) {
       renderAtsScore(lastAnalysis);
       renderSubScores(lastAnalysis);
-      analysisText.textContent = lastAnalysis;
+      // Change 37 — the bars above already show the scores,
+      // so the raw score lines are removed from the text
+      // below them (Marcelo: "a repetition of the same
+      // scores just the numbers without bars, these need
+      // to go"). Only lines that were drawn as bars are
+      // removed; if a score could not be parsed, its raw
+      // line stays, so the number is never lost.
+      analysisText.textContent = stripScoreLines(lastAnalysis);
       analysisSection.hidden = false;
     }
     resultText.textContent = lastCv || lastResult;
