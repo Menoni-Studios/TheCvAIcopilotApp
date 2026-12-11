@@ -165,7 +165,7 @@ Identify:
 2. Missing Keywords
 3. Missing Competencies
 4. Transferable Skills
-5. ATS Match Score (0-100)
+5. Overall Match Score (0-100)
 6. Sub-scores (0-100) for Skills match, Experience match,
    Education match, and Format and readability
 
@@ -175,7 +175,7 @@ OUTPUT FORMAT
 
 Return the response in this structure, exactly:
 
-ATS MATCH SCORE:
+OVERALL MATCH SCORE:
 [score]
 
 SUB-SCORES:

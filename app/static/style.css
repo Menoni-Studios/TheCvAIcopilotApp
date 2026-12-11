@@ -432,38 +432,39 @@ button:disabled {
     text-align: center;
 }
 
-/* Change 32 — the overall ATS match score, big and bold
-   with a 0-100 bar at the top of the white Match
-   analysis box, so it is seen at first look. Same dark
-   on white as the sub-score bars, with the same thin
-   75% target line; the fill is grey below the target. */
+/* Change 32 — the overall match score with a 0-100 bar
+   at the top of the white Match analysis box, so it is
+   seen at first look. Same dark on white as the
+   sub-score bars, with the same thin 75% target line;
+   the fill is grey below the target.
+   Change 35 — Marcelo asked for the label "Overall
+   Match Score" (users have no idea what ATS means) and
+   a bar like the sub-score bars. So the overall score
+   is now a row in the same shape as Skills match /
+   Experience match / Education match / Format and
+   readability — label, bar, number — just a little
+   bigger and bold, because it is the headline score. */
 #ats-score {
-    text-align: center;
     margin: 0 0 26px;
 }
 
-.ats-score-label {
-    font-size: 15px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #111111;
-    margin: 0;
+.ats-score-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 62px;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
 }
 
-.ats-score-value {
-    font-size: 56px;
+.ats-score-label {
     font-weight: 700;
-    line-height: 1.1;
     color: #111111;
-    margin: 4px 0 12px;
 }
 
 .ats-score-bar {
     position: relative;
     height: 16px;
     background: #e6e6e6;
-    max-width: 560px;
-    margin: 0 auto;
 }
 
 .ats-score-fill {
@@ -482,6 +483,12 @@ button:disabled {
     bottom: -4px;
     width: 2px;
     background: #111111;
+}
+
+.ats-score-value {
+    text-align: right;
+    font-weight: 700;
+    color: #111111;
 }
 
 .ats-score-note {
@@ -684,12 +691,15 @@ footer a:hover,
 
     /* Change 31 — on a narrow screen the label and the
        number sit on one line and the bar drops below
-       them, full width, so nothing is squeezed. */
-    .subscore-row {
+       them, full width, so nothing is squeezed.
+       Change 35 — the overall score row does the same. */
+    .subscore-row,
+    .ats-score-row {
         grid-template-columns: 1fr 62px;
     }
 
-    .subscore-bar {
+    .subscore-bar,
+    .ats-score-bar {
         grid-column: 1 / -1;
         order: 3;
     }

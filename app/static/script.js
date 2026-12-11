@@ -119,24 +119,29 @@ function hideLoading() {
   if (loadingEl) loadingEl.hidden = true;
 }
 
-// Change 32 — The overall ATS match score, big and bold
-// with a 0-100 bar, at the top of the Match analysis box,
-// so it is the first thing the user sees (Marcelo's
-// request). parseAtsScore() reads the score back out of
-// the analysis text, tolerantly: the value may sit on the
-// same line as "ATS MATCH SCORE:" or on the line below
-// it (the live AI writes it on the line below), with bold
-// markers, as "85/100" or "85%". It anchors on the words
-// ATS MATCH SCORE, so a sub-score value can never be
-// picked up by mistake, and it returns null when no score
-// is found — in that case nothing extra is shown and the
-// page looks exactly as before.
+// Change 32 — The overall match score with a 0-100 bar,
+// at the top of the Match analysis box, so it is the
+// first thing the user sees (Marcelo's request).
+// parseAtsScore() reads the score back out of the
+// analysis text, tolerantly: the value may sit on the
+// same line as the heading or on the line below it
+// (the live AI writes it on the line below), with bold
+// markers, as "85/100" or "85%". It anchors on the
+// heading words, so a sub-score value can never be
+// picked up by mistake, and it returns null when no
+// score is found — in that case nothing extra is
+// shown and the page looks exactly as before.
+// Change 35 — the heading is "OVERALL MATCH SCORE"
+// now, because users have no idea what ATS means
+// (Marcelo's words). The old "ATS MATCH SCORE"
+// heading is still accepted, so an older answer
+// still shows its bar.
 function parseAtsScore(analysis) {
   if (!analysis) return null;
   const lines = analysis.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const clean = lines[i].replace(/\*/g, "");
-    if (!/ATS\s+MATCH\s+SCORE/i.test(clean)) continue;
+    if (!/(?:OVERALL|ATS)\s+MATCH\s+SCORE/i.test(clean)) continue;
     // The value is on this line or the next non-blank one.
     for (let j = i; j < Math.min(lines.length, i + 3); j++) {
       const m = lines[j].match(/(\d{1,3})\s*(?:\/\s*100|%)/);
@@ -166,12 +171,11 @@ function renderAtsScore(analysis) {
     atsScoreEl.hidden = true;
     return;
   }
-  const label = document.createElement("p");
+  const row = document.createElement("div");
+  row.className = "ats-score-row";
+  const label = document.createElement("span");
   label.className = "ats-score-label";
   label.textContent = tr("atsscore.title");
-  const value = document.createElement("p");
-  value.className = "ats-score-value";
-  value.textContent = score + "/100";
   const bar = document.createElement("div");
   bar.className = "ats-score-bar";
   const fill = document.createElement("div");
@@ -181,12 +185,16 @@ function renderAtsScore(analysis) {
   target.className = "ats-score-target";
   bar.appendChild(fill);
   bar.appendChild(target);
+  const value = document.createElement("span");
+  value.className = "ats-score-value";
+  value.textContent = score + "/100";
+  row.appendChild(label);
+  row.appendChild(bar);
+  row.appendChild(value);
   const note = document.createElement("p");
   note.className = "ats-score-note";
   note.textContent = tr("atsscore.note");
-  atsScoreEl.appendChild(label);
-  atsScoreEl.appendChild(value);
-  atsScoreEl.appendChild(bar);
+  atsScoreEl.appendChild(row);
   atsScoreEl.appendChild(note);
   atsScoreEl.hidden = false;
 }
@@ -385,7 +393,7 @@ function splitResult(text) {
   const secIndex = lines.findIndex(isSectionHeading);
   if (secIndex < 0) return { analysis: "", cv: text };
   const head = lines.slice(0, secIndex).join("\n").toUpperCase();
-  if (!/ATS MATCH SCORE|STRONGLY MATCHING SKILLS|MISSING KEYWORDS/.test(head)) {
+  if (!/(?:OVERALL|ATS) MATCH SCORE|STRONGLY MATCHING SKILLS|MISSING KEYWORDS/.test(head)) {
     return { analysis: "", cv: text };
   }
   // Walk back from the first section to keep the header.
@@ -405,7 +413,7 @@ function splitResult(text) {
     if (!line) continue;
     if (/^[-•*]\s/.test(line)) break;
     if (/^\d+[.)]\s/.test(line)) break;
-    if (/ATS MATCH SCORE|STRONGLY MATCHING SKILLS|MISSING KEYWORDS|RECOMMENDATIONS/.test(line.toUpperCase())) break;
+    if (/(?:OVERALL|ATS) MATCH SCORE|STRONGLY MATCHING SKILLS|MISSING KEYWORDS|RECOMMENDATIONS/.test(line.toUpperCase())) break;
     if (/^[=—-]+$/.test(line)) break;
     start = j;
   }
