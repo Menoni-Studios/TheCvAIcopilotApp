@@ -30,6 +30,19 @@ async def about(request: Request):
     return templates.TemplateResponse(request, "about.html")
 
 
+# Change 42 — SEO basics so search engines can find
+# and index the app: robots.txt and sitemap.xml served
+# from the site root, where crawlers look for them.
+@app.get("/robots.txt")
+async def robots():
+    return FileResponse("static/robots.txt", media_type="text/plain")
+
+
+@app.get("/sitemap.xml")
+async def sitemap():
+    return FileResponse("static/sitemap.xml", media_type="application/xml")
+
+
 @app.get("/favicon.ico")
 async def favicon():
     # Change 18: browsers ask for /favicon.ico automatically.
