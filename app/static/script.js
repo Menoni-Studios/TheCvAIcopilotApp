@@ -453,6 +453,7 @@ function splitResult(text) {
     "EDUCATION & TRAINING", "SKILLS", "TECHNICAL SKILLS", "KEY SKILLS", "CORE SKILLS",
     "LANGUAGES", "CERTIFICATES", "CERTIFICATIONS",
     "TECHNICAL CERTIFICATIONS", "PROJECTS",
+    "ADDITIONAL STRENGTHS", "KEY STRENGTHS", "STRENGTHS",
   ];
   const isSectionHeading = (line) => {
     const clean = line
