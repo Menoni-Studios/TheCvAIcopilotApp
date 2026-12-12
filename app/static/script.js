@@ -501,17 +501,54 @@ function splitResult(text) {
   };
 }
 
+// Change 45 - friendly guide pop-up. One bubble that
+// walks the user through the three steps:
+//   1. no file yet        -> next to Choose file
+//   2. file, no job text  -> next to the job box
+//   3. both ready         -> next to the button
+// It hides while the CV is being made.
+const guidePop = document.getElementById("guide-pop");
+let guideStep = 0;
+function updateGuide() {
+  if (!guidePop) return;
+  const hasFile = fileInput.files && fileInput.files.length > 0;
+  const hasJob = jobDescriptionEl && jobDescriptionEl.value.trim().length >= 20;
+  const step = !hasFile ? 1 : (!hasJob ? 2 : 3);
+  const key = step === 1 ? "guide.file" : (step === 2 ? "guide.job" : "guide.go");
+  guidePop.textContent = tr(key);
+  guidePop.hidden = false;
+  if (step !== guideStep) {
+    guideStep = step;
+    // Move the bubble next to the current step and
+    // restart the pop-in animation.
+    const anchor = step === 1 ? fileInput : (step === 2 ? jobDescriptionEl : submitButton);
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(guidePop, anchor);
+    }
+    guidePop.style.animation = "none";
+    void guidePop.offsetWidth;
+    guidePop.style.animation = "";
+  }
+}
+if (jobDescriptionEl) jobDescriptionEl.addEventListener("input", updateGuide);
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => setTimeout(updateGuide, 0));
+});
+updateGuide();
+
 // Change 12, fix 2: show a happy face + file name when a file is chosen.
 fileInput.addEventListener("change", () => {
   const file = fileInput.files && fileInput.files[0];
   if (!file) {
     fileSelectedEl.hidden = true;
     fileSelectedEl.classList.remove("show");
+    updateGuide();
     return;
   }
   fileNameEl.textContent = file.name;
   fileSelectedEl.hidden = false;
   fileSelectedEl.classList.add("show");
+  updateGuide();
 });
 
 form.addEventListener("submit", async (event) => {
@@ -519,6 +556,8 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   statusEl.textContent = tr("status.working");
+  if (guidePop) guidePop.hidden = true;
+  guideStep = 0;
   showLoading();
   analysisSection.hidden = true;
   resultSection.hidden = true;

@@ -719,3 +719,31 @@ footer a:hover,
         display: none;
     }
 }
+
+/* Change 45 - friendly guide pop-up. A little white
+   speech bubble that sits next to the current step
+   and pops in when the step changes. */
+.guide-pop {
+    display: inline-block;
+    background: #ffffff;
+    color: #111111;
+    font-size: 17px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(255, 255, 255, 0.35);
+    margin: 14px auto 4px;
+    position: relative;
+    animation: guide-pop-in 0.35s ease;
+}
+.guide-pop[hidden] {
+    display: none;
+}
+@keyframes guide-pop-in {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .guide-pop {
+        animation: none;
+    }
+}
