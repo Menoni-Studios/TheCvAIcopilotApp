@@ -43,6 +43,15 @@ async def sitemap():
     return FileResponse("static/sitemap.xml", media_type="application/xml")
 
 
+# Change 44 — Google Search Console ownership check:
+# Google looks for this exact file at the site root.
+@app.get("/google43a27b58da8116f5.html")
+async def google_verification():
+    return FileResponse(
+        "static/google43a27b58da8116f5.html", media_type="text/html"
+    )
+
+
 @app.get("/favicon.ico")
 async def favicon():
     # Change 18: browsers ask for /favicon.ico automatically.
