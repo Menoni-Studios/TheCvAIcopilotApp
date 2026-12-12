@@ -735,7 +735,7 @@ footer a:hover,
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     margin: 14px auto 4px;
     position: relative;
-    animation: guide-pop-in 0.35s ease;
+    animation: guide-pop-in 0.35s ease, guide-beat 2.4s ease-in-out 0.35s infinite;
 }
 .guide-pop[hidden] {
     display: none;
@@ -743,6 +743,11 @@ footer a:hover,
 @keyframes guide-pop-in {
     from { transform: scale(0.7); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
+}
+/* Slow heartbeat: gently grows and shrinks. */
+@keyframes guide-beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
 }
 @media (prefers-reduced-motion: reduce) {
     .guide-pop {
